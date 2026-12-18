@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pick'ems</title>
+  <meta name="description" content="An experiment in picking a Valorant match winner, by Carl Filer." />
+  <meta name="theme-color" content="#07080A" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preload" href="/fonts/Tungsten-Bold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap" />
+  <link rel="stylesheet" href="/pickems/style.css" />
+  <script type="module" src="/pickems/app.js"></script>
+</head>
+<body>
+  <main class="board">
+    <h1 class="sr-only">Pick a winner: LOUD or Team Vitality</h1>
+    <div class="shaker">
+      <button class="card" type="button" aria-pressed="false" aria-label="Pick LOUD, VCT Americas, record 16-11">
+        <div class="fx">
+          <canvas class="reveal" aria-hidden="true"></canvas>
+          <div class="face">
+            <span class="lbl league stage-in">VCT Americas</span>
+            <img class="logo logo-in" src="/pickems/loud.png" width="64" height="64" alt="" />
+            <div class="names">
+              <div class="tname"><span class="roll">L</span><span class="roll">O</span><span class="roll">U</span><span class="roll">D</span></div>
+              <span class="lbl stage-in">Loud</span>
+            </div>
+            <div class="stats">
+              <div class="stat stage-in"><span class="lbl">Record</span><span class="val">16-11</span></div>
+              <div class="stat stage-in"><span class="lbl">Win Rate</span><span class="val">.593</span></div>
+              <div class="stat stage-in"><span class="lbl">GPR Power</span><span class="val">1548</span></div>
+            </div>
+          </div>
+          <div class="locked"><span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="square" /></svg>Locked in</span></div>
+          <div class="flash"></div>
+        </div>
+      </button>
+      <button class="card" type="button" aria-pressed="false" aria-label="Pick Team Vitality, VCT EMEA, record 21-14">
+        <div class="fx">
+          <canvas class="reveal" aria-hidden="true"></canvas>
+          <div class="face">
+            <span class="lbl league stage-in">VCT EMEA</span>
+            <img class="logo logo-in is-white" src="/pickems/vitality.png" width="64" height="64" alt="" />
+            <div class="names">
+              <div class="tname"><span class="roll">V</span><span class="roll">I</span><span class="roll">T</span></div>
+              <span class="lbl stage-in">Team Vitality</span>
+            </div>
+            <div class="stats">
+              <div class="stat stage-in"><span class="lbl">Record</span><span class="val">21-14</span></div>
+              <div class="stat stage-in"><span class="lbl">Win Rate</span><span class="val">.600</span></div>
+              <div class="stat stage-in"><span class="lbl">GPR Power</span><span class="val">1504</span></div>
+            </div>
+          </div>
+          <div class="locked"><span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="square" /></svg>Locked in</span></div>
+          <div class="flash"></div>
+        </div>
+      </button>
+    </div>
+  </main>
+</body>
+</html>

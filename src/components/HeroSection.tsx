@@ -101,6 +101,16 @@ export default function HeroSection({
               Caesar
             </span>
           </a>
+          <a
+            href="https://carlfiler.com/pickems"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center bg-[#FEFEFE] hover:bg-[var(--surface-elevation)] rounded-full px-[14px] py-[10px] cursor-pointer no-underline transition-[background-color,transform] duration-150 ease-out active:scale-[0.96]"
+          >
+            <span className="font-inter font-medium text-[12px] leading-none tracking-[-0.24px] text-[#171717] whitespace-nowrap">
+              Pick&apos;ems
+            </span>
+          </a>
         </div>
       </div>
       </div>
