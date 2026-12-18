@@ -131,6 +131,8 @@ body.case-open #pencil-cursor {
 [data-entrance="2"] { animation-delay: 0.1s; }
 [data-entrance="3"] { animation-delay: 0.2s; }
 [data-entrance="4"] { animation-delay: 0.3s; }
+/* On first load the ripple (PageLoader) is the entrance, so skip these behind it. */
+.page-loading [data-entrance] { animation-duration: 0s; animation-delay: 0s; }
 
 
 /* ── Control buttons ─────────────────────────────────────────────────────── */
