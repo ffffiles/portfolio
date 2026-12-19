@@ -40,14 +40,14 @@ h1 { margin: 0; font-size: clamp(24px, 2.4vw, 34px); font-weight: 500; line-heig
 #dots button { --side: 4px; position: relative; display: grid; place-items: center; width: calc(7px + 2 * var(--side)); height: 28px; border-radius: 99px; transition: width .25s ease; }
 #dots button[aria-current] { width: calc(20px + 2 * var(--side)); }
 #dots i { position: relative; overflow: hidden; width: 7px; height: 7px; border-radius: 99px; background: #16151447; transition: width .25s ease, background .25s ease; }
-/* the fill slides out to the left as time runs out, leaving the pale track */
-#dots i::before { content: ""; position: absolute; inset: 0; border-radius: 99px; background: var(--ink); opacity: 0; transform: translateX(calc(-100% * var(--spent, 0))); transition: opacity .25s ease, transform .25s ease; }
+/* the fill slides in from the left over the pale track as time passes */
+#dots i::before { content: ""; position: absolute; inset: 0; border-radius: 99px; background: var(--ink); opacity: 0; transform: translateX(calc(-100% * (1 - var(--spent, 0)))); transition: opacity .25s ease; }
 /* invisible hit area: at least 32px each way, without changing the dot or its tray */
 #dots button::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 32px); height: max(100%, 32px); transform: translate(-50%, -50%); }
 #dots button.near:not([aria-current]) i { background: #1615148c; }
 #dots [aria-current] i { width: 20px; }
 #dots [aria-current] i::before { opacity: 1; }
-#dots .counting i::before { transition: opacity .25s ease; }
+#dots.solid i::before { transition: opacity .25s ease, transform .25s ease; }
 @media (pointer: coarse) { #auto { width: 44px; height: 44px; } #dots button { --side: 8px; height: 44px; } }
 @media (prefers-reduced-motion: reduce) { #controls, #dots button, #dots i, #dots i::before { transition: none; } }
 

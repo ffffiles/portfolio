@@ -52,16 +52,15 @@ function measure() {
   place();
 }
 
-/** The active pill is a progress bar in reverse: full at the start, empty when the time is up. Full when paused. */
+/** The active pill is a progress bar: it fills as the slide's time passes. Solid when paused. */
 function showTime() {
   const dot = dots[wrap(target)];
-  dot.style.setProperty('--spent', Math.min(1, held / SETTINGS.hold));
-  dot.classList.toggle('counting', held > 0);
+  dot.style.setProperty('--spent', playing ? Math.min(1, held / SETTINGS.hold) : 1);
+  dotBar.classList.toggle('solid', !playing);
 }
 
 function label() {
   const i = wrap(target);
-  dots.forEach(b => b.classList.remove('counting'));
   showTime();
   [cards.map(c => c.root), dots].forEach(list => list.forEach((node, k) =>
     (k === i ? node.setAttribute('aria-current', 'true') : node.removeAttribute('aria-current'))));
