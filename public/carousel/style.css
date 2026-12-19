@@ -1,0 +1,57 @@
+:root { color-scheme: light; --bg: #f5f4f3; --ink: #161514; --soft: #6b6865; --pad: clamp(16px, 2vw, 28px); --round: 8px; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); color: var(--ink);
+  font: 400 14px/1.3 "Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -.02em; -webkit-font-smoothing: antialiased; }
+button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+header { padding: var(--pad); }
+h1 { margin: 0; font-size: clamp(24px, 2.4vw, 34px); font-weight: 500; line-height: 1.05; letter-spacing: -.05em; }
+
+/* clip the sides only: focus outlines stay whole, and tabbing to a card at the edge cannot scroll the stage */
+#stage { position: relative; flex: 1; min-height: 0; overflow-x: clip; overflow-y: visible;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+#stage.dragging, #stage.dragging .card { cursor: grabbing; }
+
+.card { position: absolute; left: 50%; bottom: 0; text-align: left; will-change: transform; }
+.frame { display: block; position: relative; overflow: hidden; border-radius: var(--round); background: #e4e2df; }
+.slot { position: absolute; left: 50%; top: 50%; background-size: 100% 100%; }
+.slot img, .slot canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.slot img { object-fit: cover; opacity: 0; transition: opacity .45s ease; -webkit-user-drag: none; }
+.slot img.on { opacity: 1; }
+.slot canvas { opacity: 0; transition: opacity .3s ease; }
+.slot canvas.on { opacity: 1; transition: none; }
+.slot.leaving canvas { transition: opacity .2s ease; }
+
+.cap { position: absolute; left: 0; right: 0; bottom: 100%; padding-bottom: 10px; }
+/* long titles wrap upwards instead of being cut off */
+.cap b, .cap small { display: block; font-size: inherit; line-height: 1.25; }
+.cap b { font-weight: 500; }
+.cap small { color: var(--soft); white-space: nowrap; }
+
+#controls { align-self: center; display: flex; align-items: center; margin: 14px 0; padding: 0 8px 0 4px; border-radius: 99px; transition: background .25s ease; }
+@media (hover: hover) { #controls:hover { background: #1615140f; } }
+#auto { position: relative; display: grid; place-items: center; width: 28px; height: 28px; margin-right: 4px; border-radius: 99px; }
+#auto::after { content: ""; position: absolute; inset: -2px 0 -2px -8px; }
+#auto svg { width: 18px; height: 18px; fill: #161514a6; transition: fill .25s ease; }
+#auto:hover svg { fill: var(--ink); }
+#auto.paused .pause, #auto:not(.paused) .play { display: none; }
+#dots { display: flex; }
+#dots button { --side: 4px; position: relative; display: grid; place-items: center; width: calc(7px + 2 * var(--side)); height: 28px; border-radius: 99px; transition: width .25s ease; }
+#dots button[aria-current] { width: calc(20px + 2 * var(--side)); }
+#dots i { position: relative; overflow: hidden; width: 7px; height: 7px; border-radius: 99px; background: #16151447; transition: width .25s ease, background .25s ease; }
+/* the fill slides out to the left as time runs out, leaving the pale track */
+#dots i::before { content: ""; position: absolute; inset: 0; border-radius: 99px; background: var(--ink); opacity: 0; transform: translateX(calc(-100% * var(--spent, 0))); transition: opacity .25s ease, transform .25s ease; }
+/* invisible hit area: at least 32px each way, without changing the dot or its tray */
+#dots button::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 32px); height: max(100%, 32px); transform: translate(-50%, -50%); }
+#dots button.near:not([aria-current]) i { background: #1615148c; }
+#dots [aria-current] i { width: 20px; }
+#dots [aria-current] i::before { opacity: 1; }
+#dots .counting i::before { transition: opacity .25s ease; }
+@media (pointer: coarse) { #auto { width: 44px; height: 44px; } #dots button { --side: 8px; height: 44px; } }
+@media (prefers-reduced-motion: reduce) { #controls, #dots button, #dots i, #dots i::before { transition: none; } }
+
+:focus-visible { outline: none; }
+.card:focus-visible .frame, #auto:focus-visible, #dots button:focus-visible i { outline: 2px solid var(--ink); outline-offset: 2px; }
+#auto:focus-visible { outline-offset: -1px; }
+.sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }

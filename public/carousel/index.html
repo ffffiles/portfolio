@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Carousel</title>
+<meta name="description" content="A minimal image carousel with a ripple reveal. An experiment by Carl Filer.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Carousel</h1>
+</header>
+<main id="stage" role="region" aria-roledescription="carousel" aria-label="Carousel"></main>
+<div id="controls">
+  <button id="auto" type="button" aria-label="Pause">
+    <!-- Google Material Symbols Rounded: pause, play_arrow -->
+    <svg class="pause" viewBox="0 -960 960 960" aria-hidden="true"><path d="M640-200q-33 0-56.5-23.5T560-280v-400q0-33 23.5-56.5T640-760q33 0 56.5 23.5T720-680v400q0 33-23.5 56.5T640-200Zm-320 0q-33 0-56.5-23.5T240-280v-400q0-33 23.5-56.5T320-760q33 0 56.5 23.5T400-680v400q0 33-23.5 56.5T320-200Z"/></svg>
+    <svg class="play" viewBox="0 -960 960 960" aria-hidden="true"><path d="M320-273v-414q0-17 12-28.5t28-11.5q5 0 10.5 1.5T381-721l326 207q9 6 13.5 15t4.5 19q0 10-4.5 19T707-446L381-239q-5 3-10.5 4.5T360-233q-16 0-28-11.5T320-273Z"/></svg>
+  </button>
+  <nav id="dots" aria-label="Choose a painting"></nav>
+</div>
+<p id="live" class="sr" aria-live="polite"></p>
+<script type="module" src="carousel.js"></script>
+</body>
+</html>
