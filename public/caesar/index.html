@@ -4,64 +4,88 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Caesar</title>
-  <!-- Preload critical assets so they arrive before first render -->
-  <link rel="preload" href="/caesar/assets/ForevsDemo-Medium-CbSquKP5.otf" as="font" type="font/otf" crossorigin>
-  <link rel="preload" href="/caesar/assets/ForevsDemo-Bold-BqduwOCQ.otf" as="font" type="font/otf" crossorigin>
-  <link rel="preload" href="/caesar/assets/consummation-C0z3RaAd.webp" as="image">
-  <link rel="preload" href="/caesar/assets/destruction-BIoTMi5K.webp" as="image">
-  <link rel="preload" href="/caesar/assets/desolation-X8DoYpBa.webp" as="image">
-  <link rel="preload" href="/caesar/assets/british-museum-bust-draco-Bw-PDQHR.glb" as="fetch" crossorigin>
-  <script type="module" crossorigin src="/caesar/assets/index-U02G1Ig7.js"></script>
-  <link rel="stylesheet" crossorigin href="/caesar/assets/index-CTVVxI9J.css">
+  <meta name="description" content="How Julius Caesar accumulated absolute power, and what Rome lost with him." />
+  <link rel="preload" href="/caesar/assets/consummation-C0z3RaAd.webp" as="image" />
+  <link rel="preload" href="/caesar/assets/british-museum-bust-draco-Bw-PDQHR.glb" as="fetch" crossorigin />
+  <!-- Hide the HTML copy before first paint; the canvases draw it instead -->
+  <script>document.documentElement.classList.add('is-canvas-ready')</script>
+  <script type="module" crossorigin src="/caesar/assets/index-Dyctp3AN.js"></script>
+  <link rel="stylesheet" crossorigin href="/caesar/assets/index-CpdiJ1Fh.css">
 </head>
 <body>
-  <!-- Background painting layers (crossfade via CSS transitions) -->
-  <div id="bg-destruction" class="painting-bg is-active"></div>
-  <div id="bg-consummation" class="painting-bg"></div>
-  <div id="bg-desolation" class="painting-bg"></div>
+  <!-- Stacked in story order: each one fades in over the last, ending on plain black -->
+  <div class="painting" data-painting="consummation"></div>
+  <div class="painting" data-painting="destruction"></div>
+  <div class="painting" data-painting="desolation"></div>
+  <div class="painting" data-painting="none"></div>
 
-  <!-- Canvas layers -->
-  <canvas id="title-canvas"></canvas>
-  <canvas id="three-canvas"></canvas>
-  <canvas id="text-canvas"></canvas>
-
-  <!-- Credits shown only in section 4 -->
-  <div id="credits">
-    <div class="credits-section">
-      <p class="credits-label">Font</p>
-      <p class="credits-value">Forevs by Grilli Type</p>
-    </div>
-    <div class="credits-section">
-      <p class="credits-label">Art</p>
-      <div class="credits-value">
-        <p>Cole, Thomas (1836) <em>The Consummation of Empire</em> [Oil on canvas]</p>
-        <p>Cole, Thomas (1836) <em>Destruction</em> [Oil on canvas]</p>
-        <p>Cole, Thomas (1836) <em>Desolation</em> [Oil on canvas]</p>
-      </div>
-    </div>
-    <div class="credits-section">
-      <p class="credits-label">3D Scan</p>
-      <p class="credits-value">Bust of Julius Caesar at The British Museum, London<br>[Scanned by Scan the World]</p>
-    </div>
-  </div>
-
-  <!-- Pause button -->
-  <button id="pause-btn" class="paused" aria-label="Resume rotation">
-    <span class="btn-icon btn-icon--pause">&#9646;&#9646;</span>
-    <span class="btn-icon btn-icon--play">&#9654;</span>
-  </button>
-
-  <!-- Scroll spacer (height set by JS to 5×vh) -->
-  <div id="scroll-spacer"></div>
+  <!-- Headers sit behind the bust; the rest of the text parts around it in front -->
+  <canvas id="text-back" aria-hidden="true"></canvas>
+  <canvas id="bust" aria-hidden="true"></canvas>
+  <canvas id="text-front" aria-hidden="true"></canvas>
+  <!-- Black cover with the title cut out of it; scrolling zooms through the letters -->
+  <canvas id="cover" aria-hidden="true"></canvas>
 
   <!--
-    Invisible spans force the browser to load both font weights before
-    document.fonts.ready resolves — canvas-only fonts aren't loaded otherwise.
+    The copy below is the single source of truth: the canvases read it from here,
+    and screen readers and search engines get it as normal text.
+    data-pose is the bust's rotation in degrees while the section is on screen.
   -->
-  <span aria-hidden="true" style="font-family:'Forevs Demo';font-weight:500;
-    visibility:hidden;position:absolute;left:-9999px;font-size:16px;">.</span>
-  <span aria-hidden="true" style="font-family:'Forevs Demo';font-weight:700;
-    visibility:hidden;position:absolute;left:-9999px;font-size:16px;">.</span>
+  <main>
+    <section class="story" data-painting="consummation" data-pose="-70">
+      <div class="copy">
+        <h1 data-role="header">Gaius Julius Caesar</h1>
+        <p data-role="subtitle">Caesar Did Not Seize Power in a Single, Violent Stroke; He Accumulated It Methodically.</p>
+      </div>
+    </section>
 
+    <section class="story" data-painting="consummation" data-pose="-52">
+      <div class="copy">
+        <h2 data-role="header">Master of the known world</h2>
+        <p data-role="subtitle">Each Office Led to the Next, Each Military Command Extending His Reach Beyond What the Constitution Permitted.</p>
+        <p data-role="body">After crossing the Rubicon in 49 BC and defeating Pompey at The Battle of Pharsalus, he returned to Rome as the master of the known world.</p>
+        <p data-role="body">The Senate, gutted of its rivals and packed with loyalists, ratified whatever he demanded. They named him dictator four times. The first appointments carried time limits; a nod to the old republican emergency powers the office was meant to represent. The fourth did not.</p>
+      </div>
+    </section>
+
+    <section class="story" data-painting="destruction" data-pose="-18">
+      <div class="copy">
+        <h2 data-role="header">In perpetuity</h2>
+        <p data-role="subtitle">Early 44 BC. The Senate Grants Caesar the Title Dictator Perpetuo; Dictator in Perpetuity.</p>
+        <p data-role="body">There was no precedent. The office had always been a temporary measure, a crisis instrument with a six month ceiling. Caesar abolished the ceiling. He was, in every meaningful sense, a king; the one thing Rome had sworn, five centuries earlier, to never tolerate again.</p>
+        <p data-role="body">He sat on a gilded throne while senators stood. He placed his own portrait on Roman coins; a right reserved for the deified dead. He received foreign delegations without rising. When the consul Mark Antony offered him a crown, Caesar refused but the crowd noticed he hesitated.</p>
+      </div>
+    </section>
+
+    <section class="story" data-painting="desolation" data-pose="42">
+      <div class="copy">
+        <h2 data-role="header">The ides of March</h2>
+        <p data-role="subtitle">On the Ides of March, 44 BC, Senators Surround Caesar in the Theatre of Pompey and Stab Him Twenty-Three Times.</p>
+        <p data-role="body">They referred to themselves as Liberatores; The Liberators. They believed the republic would resume once the tyrant was removed, as if the institution had simply been paused. It had not.</p>
+        <p data-role="body">The assassination had proved only that the republic was already gone: what followed was not restoration but seventeen more years of civil war, ending with Octavian ruling alone as Augustus — the first emperor.</p>
+      </div>
+    </section>
+
+    <section class="credits" data-painting="none" data-pose="62">
+      <dl>
+        <div>
+          <dt>Paintings</dt>
+          <dd>Thomas Cole, <em>The Course of Empire</em>, 1836, oil on canvas</dd>
+          <dd>The Consummation of Empire</dd>
+          <dd>Destruction</dd>
+          <dd>Desolation</dd>
+        </div>
+        <div>
+          <dt>3D Scan</dt>
+          <dd>Bust of Julius Caesar at The British Museum, London</dd>
+          <dd>Scanned by Scan the World</dd>
+        </div>
+        <div>
+          <dt>Typeface</dt>
+          <dd>Inter by Rasmus Andersson</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
 </body>
 </html>
