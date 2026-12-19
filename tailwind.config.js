@@ -3,14 +3,6 @@ export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
-      fontFamily: {
-        dm: ['DM Sans', 'sans-serif'],
-        outfit: ['Outfit', 'sans-serif'],
-        forum: ['Forum', 'serif'],
-        onest: ['Onest', 'sans-serif'],
-        instrument: ['Instrument Sans', 'sans-serif'],
-        quicksand: ['Quicksand', 'sans-serif'],
-      },
       colors: {
         yellow: '#ffdd00',
         dark: '#171717',

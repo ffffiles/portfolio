@@ -8,6 +8,9 @@ export const COVER_RGB: readonly [number, number, number] = [254, 254, 254]
 export const MAX_WAIT_MS = 3000
 export const FALLBACK_FADE_MS = 400
 
+/** Wave front position at which the page is clear enough for its own entrance to be seen. */
+export const OPEN_AT_FRONT = 0.35
+
 /** Width of the soft wave front, as a share of the distance to the far corner. */
 export const FRONT_WIDTH = 0.5
 const FRONT_START = -0.7

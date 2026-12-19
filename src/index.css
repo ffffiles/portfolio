@@ -153,7 +153,6 @@ body.case-open #pencil-cursor {
 .ctrl-btn:active { background: rgba(0,0,0,0.09); }
 .ctrl-btn:disabled { opacity: 0.25; cursor: default; }
 .ctrl-btn:disabled:hover { background: transparent; color: #444; }
-.ctrl-btn .material-icons { font-size: 20px; user-select: none; }
 
 /* ── PP Pangaia ───────────────────────────────────────────────────────────── */
 @font-face {
@@ -184,13 +183,26 @@ body.case-open #pencil-cursor {
 }
 
 /* ── Typography utilities ─────────────────────────────────────────────────── */
-.font-dm      { font-family: 'DM Sans', sans-serif; }
 .font-domine  { font-family: 'Domine', serif; }
 .font-pangaia { font-family: 'PP Pangaia', serif; font-weight: 500; }
 .font-inter   { font-family: 'Inter', sans-serif; }
-.font-forum   { font-family: 'Forum', serif; }
-.font-onest   { font-family: 'Onest', sans-serif; font-weight: 600; }
-.font-instrument { font-family: 'Instrument Sans', sans-serif; }
-.font-quicksand  { font-family: 'Quicksand', sans-serif; font-weight: 700; }
 .font-tungsten   { font-family: 'Tungsten', sans-serif; font-weight: 700; }
-.font-noto       { font-family: 'Noto Serif', serif; font-variation-settings: 'wdth' 87.5; }
+
+/* ── Rolling headings (RollHeading) ───────────────────────────────────────── */
+/* The same move as the team names in the Pick'ems experiment, sized in em. */
+.roll-mask { display: inline-block; perspective: 5.5em; clip-path: inset(-3% -5%); }
+.roll-word { display: inline-block; transform-origin: 50% 50% -0.5em; backface-visibility: hidden; opacity: 0; }
+.is-rolling .roll-word { opacity: 1; animation: roll-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+@keyframes roll-in { from { transform: translateY(60%) rotateX(-95deg); } }
+
+/* What sits around a rolling heading: the icon rises, the small text fades in. */
+.intro-rise, .intro-fade { opacity: 0; }
+.is-revealed .intro-rise { opacity: 1; animation: intro-rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.is-revealed .intro-fade { opacity: 1; animation: intro-fade 0.2s ease-out backwards; }
+@keyframes intro-rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes intro-fade { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .roll-word, .intro-rise, .intro-fade { opacity: 1; }
+  .is-rolling .roll-word, .is-revealed .intro-rise, .is-revealed .intro-fade { animation: none; }
+}

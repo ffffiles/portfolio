@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
-  BLUR_LAYERS, COVER_RGB, FALLBACK_FADE_MS, FRONT_WIDTH, MAX_WAIT_MS, REVEAL_MS, frontAt,
+  BLUR_LAYERS, COVER_RGB, FALLBACK_FADE_MS, FRONT_WIDTH, MAX_WAIT_MS, OPEN_AT_FRONT, REVEAL_MS, frontAt,
 } from './constants'
 import { createRippleVeil, type RippleVeil } from './rippleVeil'
 import { whenPageReady } from './whenPageReady'
@@ -8,6 +8,8 @@ import { whenPageReady } from './whenPageReady'
 interface Props {
   /** True once the first route has rendered. */
   contentReady: boolean
+  /** Called once the page starts to show through. */
+  onOpen: () => void
 }
 
 type Phase = 'covered' | 'revealing' | 'done'
@@ -31,7 +33,7 @@ function blurStyle({ blur, from, to }: (typeof BLUR_LAYERS)[number]): React.CSSP
 }
 
 /** Covers the first page load, then washes it in with a single ripple from the top-left. */
-export default function PageLoader({ contentReady }: Props) {
+export default function PageLoader({ contentReady, onOpen }: Props) {
   const [phase, setPhase] = useState<Phase>(() => (prefersReducedMotion() ? 'done' : 'covered'))
   const rootRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -42,6 +44,10 @@ export default function PageLoader({ contentReady }: Props) {
     document.documentElement.classList.add(LOADING_CLASS)
     return () => document.documentElement.classList.remove(LOADING_CLASS)
   }, [phase])
+
+  useEffect(() => {
+    if (phase === 'done') onOpen() // reduced motion or no WebGL: there was no ripple to wait for
+  }, [phase, onOpen])
 
   const reveal = () => setPhase((p) => (p === 'covered' ? 'revealing' : p))
 
@@ -85,12 +91,13 @@ export default function PageLoader({ contentReady }: Props) {
       root.style.setProperty('--reach', `${Math.hypot(root.clientWidth, root.clientHeight)}px`)
       veil.draw(t, front)
       root.style.background = 'none' // the canvas is the cover from here on
+      if (front >= OPEN_AT_FRONT) onOpen()
       if (t < 1) frame = requestAnimationFrame(tick)
       else setPhase('done')
     }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [phase])
+  }, [phase, onOpen])
 
   if (phase === 'done') return null
 

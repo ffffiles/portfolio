@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
 import Footer from './Footer'
+import Icon from './Icon'
 
 // Local assets
 const imgHero = '/images/case-hero.webp'
@@ -34,30 +35,15 @@ export default function CaseStudyPanel({ onClose }: Props) {
   const openLightbox = useCallback((src: string) => setLightboxSrc(src), [])
   const closeLightbox = useCallback(() => setLightboxSrc(null), [])
 
-  // Slide in on mount + set cursor to normal + disable smooth scroller
+  // Slide in on mount + set cursor to normal
   useEffect(() => {
     document.body.classList.add('case-open')
-    document.body.classList.remove('mrd-smooth')
     requestAnimationFrame(() => {
       requestAnimationFrame(() => setVisible(true))
     })
     return () => {
       document.body.classList.remove('case-open')
-      document.body.classList.add('mrd-smooth')
     }
-  }, [])
-
-  // Ensure scroll works even if mrD-SmoothScroller intercepts wheel events
-  useEffect(() => {
-    const container = scrollRef.current
-    if (!container) return
-
-    function onWheel(e: WheelEvent) {
-      e.stopPropagation()
-      container!.scrollTop += e.deltaY
-    }
-    container.addEventListener('wheel', onWheel, { passive: false })
-    return () => container.removeEventListener('wheel', onWheel)
   }, [])
 
   // Scroll-triggered animations
@@ -125,7 +111,7 @@ export default function CaseStudyPanel({ onClose }: Props) {
             className="absolute top-6 right-6 w-10 h-10 flex items-center justify-center rounded-full bg-white/90 backdrop-blur-sm shadow-sm hover:bg-white transition-all duration-150 ease-out active:scale-[0.96] cursor-pointer"
             aria-label="Close lightbox"
           >
-            <span className="material-icons text-[24px] text-[var(--surface-black)]">close</span>
+            <Icon name="close" className="text-[var(--surface-black)]" />
           </button>
         </div>
       )}
@@ -140,7 +126,7 @@ export default function CaseStudyPanel({ onClose }: Props) {
             className="w-10 h-10 flex items-center justify-center rounded-full bg-white/90 backdrop-blur-sm shadow-sm hover:bg-white transition-all duration-150 ease-out active:scale-[0.96] cursor-pointer pointer-events-auto"
             aria-label="Close"
           >
-            <span className="material-icons text-[24px] text-[var(--surface-black)]">close</span>
+            <Icon name="close" className="text-[var(--surface-black)]" />
           </button>
         </div>
 

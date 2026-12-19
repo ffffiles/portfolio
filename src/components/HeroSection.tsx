@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type { CaseStudy } from '../data/caseStudies'
+import { useWheelFromAnywhere } from '../hooks/useWheelFromAnywhere'
 import CaseStudyCard from './CaseStudyCard'
 import ColorPicker from './ColorPicker'
+import Icon from './Icon'
 
 interface Props {
   studies: CaseStudy[]
@@ -21,6 +23,8 @@ export default function HeroSection({
   onUndo, onRedo, onClear,
 }: Props) {
   const [pickerOpen, setPickerOpen] = useState(false)
+  const contentRef = useRef<HTMLDivElement>(null)
+  useWheelFromAnywhere(contentRef)
 
   return (
     <div className="fixed inset-0 z-10 pointer-events-none">
@@ -64,13 +68,13 @@ export default function HeroSection({
         </div>
 
         <button className="ctrl-btn cursor-pointer" onClick={onUndo} disabled={strokeCount === 0} aria-label="Undo">
-          <span className="material-icons">undo</span>
+          <Icon name="undo" size={20} />
         </button>
         <button className="ctrl-btn cursor-pointer" onClick={onRedo} disabled={redoCount === 0} aria-label="Redo">
-          <span className="material-icons">redo</span>
+          <Icon name="redo" size={20} />
         </button>
         <button className="ctrl-btn cursor-pointer" onClick={onClear} disabled={strokeCount === 0} aria-label="Clear">
-          <span className="material-icons">delete</span>
+          <Icon name="delete" size={20} />
         </button>
       </div>
 
@@ -126,14 +130,14 @@ export default function HeroSection({
       </div>
 
       {/* Centered content */}
-      <div className="absolute inset-0 flex items-center justify-center overflow-y-auto py-20 pointer-events-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden overscroll-contain">
+      <div ref={contentRef} className="absolute inset-0 flex items-center justify-center overflow-y-auto py-20 pointer-events-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden overscroll-contain">
         <div className="flex flex-col items-center w-[min(820px,90vw)] gap-10 sm:gap-[72px] pointer-events-none my-auto shrink-0">
 
           {/* Headline + contact pills */}
           <div className="flex flex-col items-center gap-[24px] w-full" data-entrance="1">
-            <p className="font-inter font-medium text-[40px] leading-[1.1] tracking-[-2px] text-[var(--surface-black)] text-center text-balance select-none">
+            <h1 className="font-inter font-medium text-[40px] leading-[1.1] tracking-[-2px] text-[var(--surface-black)] text-center text-balance select-none">
               Carl Filer is a visual designer crafting impactful, engaging narratives.
-            </p>
+            </h1>
 
             {/* Contact pills */}
             <div className="flex gap-2 items-center pointer-events-auto" data-entrance="2">

@@ -2,6 +2,8 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { TransitionProvider } from './context/TransitionContext'
 import PageLoader from './components/PageLoader'
+import { VALORANT_HUD_META } from './data/pageMeta'
+import NotFoundPage from './pages/NotFoundPage'
 import PortfolioPage from './pages/PortfolioPage'
 
 const CaseStudyPage = lazy(() => import('./pages/CaseStudyPage'))
@@ -14,16 +16,19 @@ function RouteReady({ onReady }: { onReady: () => void }) {
 
 export default function App() {
   const [contentReady, setContentReady] = useState(false)
+  const [loaderOpen, setLoaderOpen] = useState(false)
   const handleReady = useCallback(() => setContentReady(true), [])
+  const handleOpen = useCallback(() => setLoaderOpen(true), [])
 
   return (
     <BrowserRouter>
-      <PageLoader contentReady={contentReady} />
-      <TransitionProvider>
+      <PageLoader contentReady={contentReady} onOpen={handleOpen} />
+      <TransitionProvider loaderOpen={loaderOpen}>
         <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<PortfolioPage />} />
-            <Route path="/case/:id" element={<CaseStudyPage />} />
+            <Route path={VALORANT_HUD_META.path} element={<CaseStudyPage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
           <RouteReady onReady={handleReady} />
         </Suspense>

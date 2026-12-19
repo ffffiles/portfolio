@@ -2,8 +2,11 @@ import { useRef, useState, useCallback } from 'react'
 import PencilCanvas from '../components/PencilCanvas'
 import HeroSection from '../components/HeroSection'
 import { caseStudies } from '../data/caseStudies'
+import { HOME_META } from '../data/pageMeta'
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 export default function PortfolioPage() {
+  useDocumentTitle(HOME_META.title)
   const clearRef = useRef<(() => void) | null>(null)
   const undoRef = useRef<(() => void) | null>(null)
   const redoRef = useRef<(() => void) | null>(null)
