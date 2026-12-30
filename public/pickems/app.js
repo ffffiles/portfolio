@@ -1,4 +1,4 @@
-import { CardFx, FADE_MS, TIERS } from './rays.js';
+import { CardFx, FADE_MS, TIERS } from './rays.js?v=2';
 
 var ACCENT = '#FF4655'; // also --accent in style.css
 var RIPPLE = { ms: 800, strength: 0.03, rainbow: 0.8 };
