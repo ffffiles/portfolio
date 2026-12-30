@@ -150,14 +150,15 @@ class Pickems {
   // one right. Every item on a strip is the same width, so wrapping at one item is seamless.
   runTapes() {
     if (this.tapeRaf || !this.mq || this.mq.matches || !(this.state || {}).tape) return;
-    var self = this, last = 0, travelled = 0, tracks = [];
+    var self = this, last = 0, travelled = 0, tracks = [], team = null;
     var find = function () {
+      team = self.state.picked;
       tracks = Array.prototype.map.call(document.querySelectorAll('.track'), function (el) {
         return { el: el, item: el.offsetWidth / TAPE_REPEATS, right: el.parentNode.classList.contains('tape-bot') };
       });
     };
     var step = function (now) {
-      if (!tracks.length || !tracks[0].el.isConnected) find();
+      if (!tracks.length || !tracks[0].el.isConnected || team !== self.state.picked) find();
       if (!tracks.length) { self.tapeRaf = 0; return; }
       travelled += last ? TAPE_SPEED * Math.min(0.05, (now - last) / 1000) : 0;
       last = now;
@@ -173,20 +174,20 @@ class Pickems {
 
   later(ms, fn) { this.timers.push(setTimeout(fn, ms)); }
 
+  // Photosensitivity: nothing here may flash more than three times a second (WCAG 2.3.1), even with fast clicking.
+  // So a pick has no strobe, and tapes already showing stay up instead of blinking off and on.
   pick(i) {
+    var tape = (this.state || {}).tape === 'in' ? 'in' : null;
     (this.timers || []).forEach(clearTimeout);
     this.timers = [];
     this.later(20, () => this.setState({ tape: 'in' }));
     this.later(TAPE_MS, () => this.setState({ tape: 'out' }));
     this.later(TAPE_MS + 320, () => this.setState({ tape: null }));
     if (this.noHover.matches) this.later(TOUCH_HOLD_MS, () => this.hoverOut(i));
-    if (this.mq.matches) { this.setState({ picked: i, fxCard: null, phase: null, shake: false, tape: null }); return; }
+    if (this.mq.matches) { this.setState({ picked: i, shake: false, tape: tape }); return; }
     if (this.fx[i]) this.fx[i].pulse();
-    this.setState({ picked: i, fxCard: i, phase: 'flash', shake: false, tape: null });
-    this.later(25, () => this.setState({ phase: 'invert', shake: true }));
-    this.later(70, () => this.setState({ phase: null }));
-    this.later(95, () => this.setState({ phase: 'invert' }));
-    this.later(125, () => this.setState({ phase: null }));
+    this.setState({ picked: i, shake: false, tape: tape });
+    this.later(25, () => this.setState({ shake: true }));
     this.later(200, () => this.setState({ shake: false }));
   }
 
@@ -229,8 +230,6 @@ class Pickems {
       card.classList.toggle('is-shrunk', s.hover != null && s.hover !== i);
       card.classList.toggle('is-dim', s.picked != null && s.picked !== i && s.hover !== i);
       card.setAttribute('aria-pressed', String(s.picked === i));
-      card.querySelector('.fx').classList.toggle('impact', s.fxCard === i && s.phase === 'invert');
-      card.querySelector('.flash').classList.toggle('on', s.fxCard === i && s.phase === 'flash');
     });
     this.renderTapes(s);
     this.runTapes();
@@ -249,15 +248,16 @@ class Pickems {
       tape.setAttribute('aria-hidden', 'true');
       track.className = 'track';
       for (var n = 0; n < TAPE_REPEATS; n++) {
-        var name = document.createElement('span');
-        name.textContent = TEAM_LABELS[s.picked];
-        track.appendChild(name);
+        track.appendChild(document.createElement('span'));
       }
       tape.appendChild(track);
       this.shaker.parentNode.appendChild(tape);
       return tape;
     });
-    this.tapes.forEach(function (t) { t.classList.toggle('out', s.tape === 'out'); });
+    this.tapes.forEach(function (t) {
+      t.classList.toggle('out', s.tape === 'out');
+      t.querySelectorAll('span').forEach(function (name) { name.textContent = TEAM_LABELS[s.picked]; });
+    });
   }
 }
 

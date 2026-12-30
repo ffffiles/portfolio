@@ -6,6 +6,7 @@ export var FADE_MS = 200;
 
 var RAYS = { threshold: 0.3, intensity: 2, speed: 0.5, width: 0.7, mouse: 0.5, damp: 0.25, introS: 0.9, pulseS: 1.5 };
 var MAX_PULSES = 4;
+var PULSE_GAP_S = 1;
 // Quality levels. A device that can't keep up drops to the next one by itself.
 // scale: canvas pixels per CSS pixel; steps: ray samples; taps: ripple blur samples; grain: softer where pixels are bigger.
 export var TIERS = [
@@ -172,6 +173,7 @@ export class CardFx {
     this.visible = false;
     this.shown = false;
     this.pulses = [];
+    this.pulsedAt = -Infinity;
     this.pulseData = new Float32Array(MAX_PULSES * 4);
     this.ptr = null;
     this.t = 0;
@@ -246,7 +248,10 @@ export class CardFx {
     this.cv.style.opacity = '';
   }
 
+  // At most one burst a second, so fast clicking can't make the rays flash.
   pulse() {
+    if (this.s.time - this.pulsedAt < PULSE_GAP_S) return;
+    this.pulsedAt = this.s.time;
     this.pulses = this.pulses.slice(1 - MAX_PULSES).concat([{ age: 0 }]);
     this.s.kick = Math.min(5, this.s.kick + 2.4);
   }

@@ -43,11 +43,8 @@ body{margin:0;background:#07080A}
 .fx{position:absolute;inset:0;z-index:1;overflow:hidden;background:#0D0D0D;clip-path:polygon(111px 12px,290px 12px,302px 0px,400px 0px,400px 108px,388px 120px,388px 379px,400px 391px,400px 500px,302px 500px,290px 488px,111px 488px,99px 500px,0px 500px,0px 391px,12px 379px,12px 120px,0px 108px,0px 0px,99px 0px)}
 .fx{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .card.is-hover .fx{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
-.fx.impact{filter:invert(1) contrast(1.35)}
 .shaker.shake{animation:shake .125s cubic-bezier(.36,.07,.19,.97)}
 @keyframes shake{10%{transform:translate(calc(var(--shake)*-.5),calc(var(--shake)*.9)) rotate(-.6deg)}20%{transform:translate(calc(var(--shake)*.9),calc(var(--shake)*-.7)) rotate(.5deg)}30%{transform:translate(calc(var(--shake)*-.8),calc(var(--shake)*-1))}40%{transform:translate(calc(var(--shake)*.6),var(--shake)) rotate(.6deg)}50%{transform:translate(var(--shake),calc(var(--shake)*-.3)) rotate(-.4deg)}60%{transform:translate(calc(var(--shake)*-.7),calc(var(--shake)*.8))}70%{transform:translate(calc(var(--shake)*-.2),calc(var(--shake)*-.9)) rotate(.3deg)}80%{transform:translate(calc(var(--shake)*.4),calc(var(--shake)*.5))}90%{transform:translate(calc(var(--shake)*-.2),calc(var(--shake)*-.2))}}
-.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
-.flash.on{opacity:1}
 .tape{background:var(--accent);color:#07080A;position:absolute;left:0;right:0;height:64px;z-index:0;overflow:hidden;display:flex;align-items:center;pointer-events:none}
 .tape-top{top:0;animation:tapeInTop .35s cubic-bezier(.2,.8,.2,1) both}
 .tape-bot{bottom:0;animation:tapeInBot .35s cubic-bezier(.2,.8,.2,1) both}
